@@ -235,6 +235,7 @@
       font-size: 11px;
       color: var(--muted);
       margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
@@ -298,6 +299,11 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 0;
     }
 
     .field label {
@@ -306,7 +312,26 @@
       color: var(--muted);
     }
 
-    .field input {
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      color: var(--text) !important;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .field input[type="text"],
+    .field input[type="datetime-local"] {
       font-family: inherit;
       font-size: 13px;
       padding: 7px 10px;
@@ -463,6 +488,13 @@
         <div class="swatches" id="swatches"></div>
       </div>
 
+      <div class="field">
+        <label class="checkbox-label" for="inputShowMinSec">
+          <input type="checkbox" id="inputShowMinSec" />
+          Show minutes &amp; seconds in progress bar
+        </label>
+      </div>
+
       <div class="drawer-actions">
         <div class="btn-group">
           <button class="btn btn-primary" id="saveBtn">Save Target</button>
@@ -488,12 +520,30 @@
     const loadState = () => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+            compact: !!parsed.compact,
+            accent: parsed.accent || ACCENTS[0],
+            showMinSec: !!parsed.showMinSec,
+            activeId: parsed.activeId || "default-1",
+            items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : [
+              {
+                id: "default-1",
+                title: "Next Milestone",
+                start: new Date().toISOString(),
+                target: defaultTargetDate()
+              }
+            ]
+          };
+        }
       } catch (e) {}
       return {
         theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
         compact: false,
         accent: ACCENTS[0],
+        showMinSec: false,
         activeId: "default-1",
         items: [
           {
@@ -574,6 +624,7 @@
       if (!item) return;
       el("inputTitle").value = item.title;
       el("inputTarget").value = toLocalInputValue(item.target);
+      el("inputShowMinSec").checked = !!state.showMinSec;
       el("deleteBtn").style.visibility = state.items.length > 1 ? "visible" : "hidden";
     };
 
@@ -658,6 +709,18 @@
 
       el("progressFill").style.width = pct + "%";
       el("progressPct").textContent = pct + "%";
+
+      if (done) {
+        el("progressStart").textContent = "Complete";
+      } else if (state.showMinSec) {
+        const remAfterHours = Math.max(0, (target - now) % 3600000);
+        const mins = Math.floor(remAfterHours / 60000);
+        const secs = Math.floor((remAfterHours % 60000) / 1000);
+        el("progressStart").textContent = `${mins} min ${secs} sec remaining`;
+      } else {
+        el("progressStart").textContent = "Progress";
+      }
+
       el("statusBanner").classList.toggle("show", done);
 
       if (done && confettiFiredFor !== item.id) {
@@ -684,6 +747,12 @@
       syncForm();
     };
 
+    el("inputShowMinSec").onchange = () => {
+      state.showMinSec = !!el("inputShowMinSec").checked;
+      saveState();
+      tick();
+    };
+
     el("saveBtn").onclick = () => {
       const item = getActiveItem();
       const title = el("inputTitle").value.trim() || "Untitled";
@@ -698,6 +767,7 @@
         item.target = newTarget.toISOString();
         confettiFiredFor = null;
       }
+      state.showMinSec = !!el("inputShowMinSec").checked;
       saveState();
       renderTabs();
       tick();
@@ -735,7 +805,7 @@
     renderTabs();
     syncForm();
     tick();
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
   </script>
 </body>
 </html>
