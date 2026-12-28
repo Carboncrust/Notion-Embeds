@@ -96,4 +96,646 @@
       font-size: 15px;
       font-weight: 600;
       white-space: nowrap;
-      overflow
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .target-date-label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Tabs for multiple targets */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .widget.compact .tabs {
+      display: none;
+    }
+
+    /* Countdown Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .widget.compact .card {
+      padding: 8px 6px;
+    }
+
+    .value {
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .widget.compact .value {
+      font-size: 22px;
+    }
+
+    .label {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .widget.compact .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    /* Settings Drawer */
+    .drawer {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: var(--text); }
+
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-hover); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.92);
+      background: var(--accent);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-danger:hover {
+      background: rgba(235, 87, 87, 0.1);
+    }
+
+    /* Confetti canvas */
+    #confetti {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget" id="widget">
+    <canvas id="confetti"></canvas>
+
+    <div class="header">
+      <div class="title-group">
+        <span class="dot"></span>
+        <span class="title" id="displayTitle">Launch Day</span>
+        <span class="target-date-label" id="displayDate"></span>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="compactBtn" title="Toggle compact view" aria-label="Toggle compact view">⇕</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+        <button class="icon-btn" id="settingsBtn" title="Edit or add targets" aria-label="Settings">⚙</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="value" id="months">00</div>
+        <div class="label">Months</div>
+      </div>
+      <div class="card">
+        <div class="value" id="days">00</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="card">
+        <div class="value" id="hours">00</div>
+        <div class="label">Hours</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressStart">Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="status-banner" id="statusBanner">Target reached! 🎉</div>
+
+    <div class="drawer" id="drawer">
+      <div class="form-row">
+        <div class="field">
+          <label for="inputTitle">Target Name</label>
+          <input type="text" id="inputTitle" placeholder="e.g. Exam Day, Trip, Launch" />
+        </div>
+        <div class="field">
+          <label for="inputTarget">Target Date & Time</label>
+          <input type="datetime-local" id="inputTarget" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Accent Color</label>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="drawer-actions">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="saveBtn">Save Target</button>
+          <button class="btn" id="newBtn">+ New Target</button>
+        </div>
+        <button class="btn btn-danger" id="deleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notion_countdown_widget_v1";
+    const ACCENTS = ["#2383e2", "#0f7b6c", "#d9730d", "#e03e3e", "#9065b0", "#ad1a72"];
+
+    const defaultTargetDate = () => {
+      const d = new Date();
+      d.setMonth(d.getMonth() + 2);
+      d.setDate(d.getDate() + 14);
+      d.setHours(9, 0, 0, 0);
+      return d.toISOString();
+    };
+
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+        compact: false,
+        accent: ACCENTS[0],
+        activeId: "default-1",
+        items: [
+          {
+            id: "default-1",
+            title: "Next Milestone",
+            start: new Date().toISOString(),
+            target: defaultTargetDate()
+          }
+        ]
+      };
+    };
+
+    let state = loadState();
+    let confettiFiredFor = null;
+
+    const saveState = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    const applyThemeAndAccent = () => {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--accent", state.accent);
+      document.documentElement.style.setProperty("--accent-soft", state.accent + "1f");
+      el("widget").classList.toggle("compact", !!state.compact);
+
+      const swatchesEl = el("swatches");
+      swatchesEl.innerHTML = "";
+      ACCENTS.forEach((hex) => {
+        const b = document.createElement("button");
+        b.className = "swatch" + (state.accent === hex ? " active" : "");
+        b.style.background = hex;
+        b.type = "button";
+        b.title = hex;
+        b.onclick = () => {
+          state.accent = hex;
+          saveState();
+          applyThemeAndAccent();
+        };
+        swatchesEl.appendChild(b);
+      });
+    };
+
+    const getActiveItem = () => {
+      return state.items.find((i) => i.id === state.activeId) || state.items[0];
+    };
+
+    const toLocalInputValue = (iso) => {
+      const d = new Date(iso);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    };
+
+    const renderTabs = () => {
+      const tabsEl = el("tabs");
+      tabsEl.innerHTML = "";
+      state.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (item.id === state.activeId ? " active" : "");
+        btn.textContent = item.title;
+        btn.onclick = () => {
+          state.activeId = item.id;
+          confettiFiredFor = null;
+          saveState();
+          syncForm();
+          renderTabs();
+          tick();
+        };
+        tabsEl.appendChild(btn);
+      });
+    };
+
+    const syncForm = () => {
+      const item = getActiveItem();
+      if (!item) return;
+      el("inputTitle").value = item.title;
+      el("inputTarget").value = toLocalInputValue(item.target);
+      el("deleteBtn").style.visibility = state.items.length > 1 ? "visible" : "hidden";
+    };
+
+    // Calendar-aware months, days, hours difference
+    const diffCalendar = (now, target) => {
+      if (target <= now) return { months: 0, days: 0, hours: 0, done: true };
+
+      let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+      let cursor = new Date(now.getTime());
+      cursor.setMonth(cursor.getMonth() + months);
+
+      if (cursor > target) {
+        months -= 1;
+        cursor = new Date(now.getTime());
+        cursor.setMonth(cursor.getMonth() + months);
+      }
+
+      const remainingMs = target - cursor;
+      const totalHours = Math.floor(remainingMs / 3600000);
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+
+      return { months, days, hours, done: false };
+    };
+
+    const launchConfetti = () => {
+      const canvas = el("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = el("widget").offsetWidth;
+      canvas.height = el("widget").offsetHeight;
+
+      const pieces = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 40,
+        r: 3 + Math.random() * 4,
+        c: ACCENTS[Math.floor(Math.random() * ACCENTS.length)],
+        vy: 1.5 + Math.random() * 2.5,
+        vx: -1 + Math.random() * 2
+      }));
+
+      let frames = 0;
+      const step = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
+        });
+        frames++;
+        if (frames < 140) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const pad2 = (n) => String(n).padStart(2, "0");
+
+    const tick = () => {
+      const item = getActiveItem();
+      if (!item) return;
+
+      const now = new Date();
+      const target = new Date(item.target);
+      const start = new Date(item.start || now.toISOString());
+
+      el("displayTitle").textContent = item.title;
+      el("displayDate").textContent = "• " + target.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      const { months, days, hours, done } = diffCalendar(now, target);
+      el("months").textContent = pad2(months);
+      el("days").textContent = pad2(days);
+      el("hours").textContent = pad2(hours);
+
+      const totalSpan = Math.max(1, target - start);
+      const elapsed = Math.min(totalSpan, Math.max(0, now - start));
+      const pct = done ? 100 : Math.round((elapsed / totalSpan) * 100);
+
+      el("progressFill").style.width = pct + "%";
+      el("progressPct").textContent = pct + "%";
+      el("statusBanner").classList.toggle("show", done);
+
+      if (done && confettiFiredFor !== item.id) {
+        confettiFiredFor = item.id;
+        launchConfetti();
+      }
+    };
+
+    // Controls
+    el("themeBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyThemeAndAccent();
+    };
+
+    el("compactBtn").onclick = () => {
+      state.compact = !state.compact;
+      saveState();
+      applyThemeAndAccent();
+    };
+
+    el("settingsBtn").onclick = () => {
+      el("drawer").classList.toggle("open");
+      syncForm();
+    };
+
+    el("saveBtn").onclick = () => {
+      const item = getActiveItem();
+      const title = el("inputTitle").value.trim() || "Untitled";
+      const val = el("inputTarget").value;
+      if (!val) return;
+      const newTarget = new Date(val);
+      if (isNaN(newTarget.getTime())) return;
+
+      item.title = title;
+      if (item.target !== newTarget.toISOString()) {
+        item.start = new Date().toISOString();
+        item.target = newTarget.toISOString();
+        confettiFiredFor = null;
+      }
+      saveState();
+      renderTabs();
+      tick();
+      el("drawer").classList.remove("open");
+    };
+
+    el("newBtn").onclick = () => {
+      const id = "t-" + Date.now();
+      const item = {
+        id,
+        title: "New Target",
+        start: new Date().toISOString(),
+        target: defaultTargetDate()
+      };
+      state.items.push(item);
+      state.activeId = id;
+      saveState();
+      renderTabs();
+      syncForm();
+      tick();
+    };
+
+    el("deleteBtn").onclick = () => {
+      if (state.items.length <= 1) return;
+      state.items = state.items.filter((i) => i.id !== state.activeId);
+      state.activeId = state.items[0].id;
+      saveState();
+      renderTabs();
+      syncForm();
+      tick();
+    };
+
+    // Init
+    applyThemeAndAccent();
+    renderTabs();
+    syncForm();
+    tick();
+    setInterval(tick, 30000);
+  </script>
+</body>
+</html>
